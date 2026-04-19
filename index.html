@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Study AI Chat</h2>
+<input id="q" placeholder="Ask question">
+<button onclick="ask()">Ask</button>
+
+<p id="ans"></p>
+
+<script>
+async function ask(){
+let q = document.getElementById("q").value;
+
+let res = await fetch("https://api.openai.com/v1/chat/completions",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer YOUR_API_KEY"
+},
+body: JSON.stringify({
+model:"gpt-4o-mini",
+messages:[{role:"user",content:q}]
+})
+});
+
+let data = await res.json();
+document.getElementById("ans").innerHTML =
+data.choices[0].message.content;
+}
+</script>
+
+</body>
+</html>
